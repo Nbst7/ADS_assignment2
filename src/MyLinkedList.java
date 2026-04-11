@@ -188,4 +188,16 @@ public class MyLinkedList<T> implements MyList<T> {
             }
         };
     }
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder("[");
+        MyNode current = head;
+        while (current != null) {
+            sb.append(current.data);
+            if (current.next != null) sb.append(", ");
+            current = current.next;
+        }
+        sb.append("]");
+        return sb.toString();
+    }
 }
